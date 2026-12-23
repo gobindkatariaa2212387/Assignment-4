@@ -1,0 +1,67 @@
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract StudentRecord {
+
+    struct Student {
+        uint id;
+        string name;
+        uint age;
+        string department;
+    }
+
+    mapping(uint => Student) studentData;
+
+    // Register a new student
+    function registerStudent(
+        uint _id,
+        string memory _name,
+        uint _age,
+        string memory _department
+    ) public {
+
+        require(_id != 0, "Invalid student ID");
+        require(studentData[_id].id == 0, "Student already registered");
+
+        studentData[_id] = Student(
+            _id,
+            _name,
+            _age,
+            _department
+        );
+    }
+
+    // Modify student information
+    function modifyStudent(
+        uint _id,
+        string memory _name,
+        uint _age,
+        string memory _department
+    ) public {
+
+        require(studentData[_id].id != 0, "Student not found");
+
+        studentData[_id].name = _name;
+        studentData[_id].age = _age;
+        studentData[_id].department = _department;
+    }
+
+    // Display student information
+    function viewStudent(uint _id)
+        public
+        view
+        returns (uint, string memory, uint, string memory)
+    {
+        require(studentData[_id].id != 0, "Student not found");
+
+        Student memory s = studentData[_id];
+
+        return (
+            s.id,
+            s.name,
+            s.age,
+            s.department
+        );
+    }
+}
